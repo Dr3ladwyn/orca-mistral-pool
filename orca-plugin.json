@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "execution": "trusted-worker",
+  "id": "mistral-pool",
+  "name": "Mistral Pool",
+  "version": "0.1.0",
+  "description": "Shows the CLIProxyAPI Mistral pool budget in the status bar.",
+  "engines": { "orca": ">=1.4.248" },
+  "pluginApi": 1,
+  "main": "main.mjs",
+  "contributes": {
+    "commands": [{ "id": "refresh", "title": "Mistral Pool: Refresh" }],
+    "statusBarItems": [
+      { "id": "mistral", "text": "Mistral …", "icon": "gauge", "tooltip": "Mistral pool budget", "command": "refresh" }
+    ],
+    "panels": [{ "id": "setup", "title": "Mistral Pool", "icon": "gauge", "entry": "panel.html" }],
+    "settings": [
+      {
+        "key": "cliproxyUrl",
+        "title": "CLIProxyAPI URL",
+        "description": "Base URL of CLIProxyAPI, reachable over Tailscale.",
+        "type": "string",
+        "default": "http://100.110.67.83:8317"
+      },
+      {
+        "key": "pollMinutes",
+        "title": "Poll interval (minutes)",
+        "type": "integer",
+        "default": 5,
+        "minimum": 1,
+        "maximum": 60
+      }
+    ]
+  },
+  "capabilities": [{ "kind": "settings:own" }, { "kind": "secrets:own" }]
+}
