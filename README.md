@@ -1,10 +1,13 @@
 # Mistral Pool (Orca plugin)
 
-Status bar item `Mistral NN%`: the budget-weighted Vibe usage of a CLIProxyAPI Mistral pool, read
-from CLIProxyAPI `GET /v1/mistral/budget`. The tooltip lists each org's budgets and reset dates plus any
-failing account. The item turns warning at 80% or on errors, danger at 95%. Clicking it refreshes
-now; it also polls every `pollMinutes` (default 5). The **Mistral Pool** panel stores the key and
-shows a per-org table.
+Status bar item `Mistral Vibe NN% · Studio NN%`: how much of the CLIProxyAPI Mistral pool is used, as
+two pools summed over every account: Vibe (`vibe-*` models, Mistral `vibe_budget`) and Studio
+(`studio-*` models, Mistral `api_budget`), each weighted by budget. Data comes from CLIProxyAPI
+`GET /v1/mistral/budget`. The tooltip shows each pool in EUR with its reset date, then each
+account's Vibe and Studio usage, plus any failing account. The item turns warning when a pool
+reaches 80% or an account errors, and danger when a pool reaches 95%. Clicking it refreshes now;
+it also polls every `pollMinutes` (default 5). The **Mistral Pool** panel stores the key and shows
+the pool and per-account table.
 
 ## Requirements
 
@@ -31,8 +34,9 @@ Change the URL or poll interval under Settings → Plugins → Mistral Pool.
 
 `GET /v1/mistral/budget` with `Authorization: Bearer <client key>` returns
 `{"accounts":[{"name","priority","budget"}|{"name","priority","error"}]}`. `budget` is Mistral's raw
-`/v1/billing/budget` object; every `*_budget` entry with `initial_budget > 0` becomes one window
-(`vibe`, `api`). Accounts named `mistral-<org>-<kind>` are grouped per org.
+`/v1/billing/budget` object; every `*_budget` entry with `initial_budget > 0` is one budget type
+(`vibe` → Vibe, `api` → Studio). Accounts named `mistral-<org>-<kind>` are grouped per org, so an
+org's Vibe and Studio keys, which report the same org budgets, count once.
 
 ## Tests
 
