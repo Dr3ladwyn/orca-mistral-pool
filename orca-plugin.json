@@ -4,7 +4,7 @@
   "execution": "trusted-worker",
   "id": "mistral-pool",
   "name": "Mistral Pool",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shows the CLIProxyAPI Mistral pool budget in the status bar.",
   "engines": { "orca": ">=1.4.248" },
   "pluginApi": 1,
